@@ -1,3 +1,10 @@
+**0.2.23 (2013-09-05)**
+* changed license (Apache, Version 2.0)
+
+**0.2.22 (2013-07-13)**
+* Solved issue #49: 0.2.21 breaks compatibility with NW 7.01
+* Solved issue #50: Dump in method transform_simple (ABAP -> JSON)
+
 **0.2.21 (2013-04-18)**
 * Enhancement #16: Performance issue with large tables
 * Solved issue #46: Transform Simple: Raise exception cx_xslt_format_error
