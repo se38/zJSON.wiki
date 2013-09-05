@@ -1,8 +1,8 @@
 **0.2.21 (2013-04-18)**
-Enhancement #16: Performance issue with large tables
-Solved issue #46: Transform Simple: Raise exception cx_xslt_format_error
-Solved issue #47: GET_DATA: parse is called twice
-Enhancement #48: Lower case field names in TRANSFORM_SIMPLE
+* Enhancement #16: Performance issue with large tables
+* Solved issue #46: Transform Simple: Raise exception cx_xslt_format_error
+* Solved issue #47: GET_DATA: parse is called twice
+* Enhancement #48: Lower case field names in TRANSFORM_SIMPLE
  
 **0.2.20 (2013-04-10)**
 Solved issue #34: Wrong output of binary data in method GET_DATA
