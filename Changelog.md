@@ -1,5 +1,5 @@
 **0.2.24 (2014-01-05)**
-* handling of boolean values
+* GIT enhancement #1: handling of boolean values
 
 **0.2.23 (2013-09-05)**
 * changed license (Apache, Version 2.0)
