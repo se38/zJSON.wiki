@@ -123,7 +123,7 @@ Create the JSON document class as always
 
 ```
 json_doc = zcl_json_document=>create_with_json( json ).
-``` 
+```
 
 Now get the ABAP data object
 
@@ -286,7 +286,7 @@ Result {"field" :"S"}
 	
 Result {"field" :"ES"}
 
-``` 
+```
 	json = '{"field" :"S"}'.
 	json_doc->set_use_conversion_exit( abap_false ).   "default
 	json_doc->set_json( json ).
@@ -298,7 +298,7 @@ Result {"field" :"ES"}
  
 Result ls-x = 'S'
  
-``` 
+```
 	json = '{"field" :"ES"}'.
 	json_doc->set_use_conversion_exit( abap_true ).
 	json_doc->set_json( json ).
@@ -306,7 +306,7 @@ Result ls-x = 'S'
   	IMPORTING
     	data = ls_x
 	).
-``` 
+```
  
 Result ls-x = 'S'
  
@@ -314,13 +314,13 @@ Result ls-x = 'S'
 
 Starting with Basis Release 7.02 SP11 (other Releases: see SAP note 1648418) and Kernel Release 720 patch 116 it is possible to parse JSON with SAP standard transformation. If you don't need special features of the JSON document class (ie. date format, conversion exits) you can use a new class method to convert JSON to ABAP data and vice versa (better performance and less memory consumption).
  
-``` 
+```
 	TYPES: BEGIN OF ts_test,
          	s TYPE string,
          	d type d,
        	END OF ts_test.
  
-    DATA json 	TYPE string.
+        DATA json 	TYPE string.
 	DATA test TYPE ts_test.
  
 	"*--- ABAP -> JSON ---*
@@ -339,7 +339,7 @@ Starting with Basis Release 7.02 SP11 (other Releases: see SAP note 1648418) and
 	
 "-> {"RESULT":{"S":"aaa \" bbb \\ ccc < ddd > eee","D":"2013-02-01"}}
 
-``` 
+```
 	"*--- JSON -> ABAP ---*
 	CLEAR test.
  
@@ -357,7 +357,7 @@ Starting with Basis Release 7.02 SP11 (other Releases: see SAP note 1648418) and
 
 ## Handling of boolean values (new in Release 0.2.24)
 If data element "boolean" is used, the class now returns real boolean values:
-``` 
+```
 DATA: BEGIN OF ls_test,
         yyy TYPE boolean,
         xxx TYPE boolean,
@@ -368,14 +368,14 @@ ls_test-xxx = abap_true.
 DATA(json_doc) = zcl_json_document=>create_with_data( ls_test ).
 
 cl_demo_output=>display( json_doc->get_json( ) ).
-``` 
+```
 -> {"yyy" :false,"xxx" :true}
 
 But the old handling is still possible:
-``` 
+```
 DATA(json_doc) = zcl_json_document=>create_with_data(
                      data             = ls_test
                      ignore_boolean   = abap_true
                  ).
-``` 
+```
 -> {"yyy" :"","xxx" :"X"}
