@@ -357,6 +357,7 @@ Starting with Basis Release 7.02 SP11 (other Releases: see SAP note 1648418) and
 "-> aaa " bbb \ ccc < ddd > eee 01022013
 
 ## Handling of boolean values (new in Release 0.2.24)
+If data element "boolean" is used, the class now returns real boolean values:
 ``` 
 DATA: BEGIN OF ls_test,
         yyy TYPE boolean,
