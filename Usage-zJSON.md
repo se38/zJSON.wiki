@@ -38,50 +38,6 @@ String "json" now contains:
 ]
 ```
  
-## New in release 0.2.13
-if you are expecting a large JSON string, please use the following code to prevent unneccessary memory consumption ("call by ref" instead of "call by value")
- 
-``` 
-	json_doc->get_json_large(
-  	IMPORTING
-    	json = json
-	).
-```
- 
-Creating a JSON document with JSON data and read content (array in this case)
-
-``` 
-json_doc = zcl_json_document=>create_with_json( json ).
-
-WHILE json_doc->get_next( ) IS NOT INITIAL.
-
-   carrid = json_doc->get_value( 'carrid' ).
-   carrname = json_doc->get_value( 'carrname' ).
-
-   WRITE:/ carrid, carrname.
-
-ENDWHILE.
-```
- 
-## Working with nested arrays/tables (new in version 0.2.10)
- 
-Please note: the JSON document class is only able to keep one array and one JSON data string in memory. If you have to parse a nested array, you need one JSON class instance per nested array.
- 
-``` 
-lv_json = '[[123,"abc"],[456,"def","another one"]]'.
-lo_json_doc = zcl_json_document=>create_with_json( json = lv_json ).
- 
-WHILE lo_json_doc->get_next( ) IS NOT INITIAL.
-   	lo_json_doc2 = zcl_json_document=>create_with_json( json = lo_json_doc->get_json( ) ).
- 
-   	WHILE lo_json_doc2->get_next( ) IS NOT INITIAL.
-     	lv_json = lo_json_doc2->get_json( ).
-     	WRITE:/ lv_json.
-   	ENDWHILE.
- 
-ENDWHILE.
-```
- 
 ## New in version 0.2.1
  
 Append multiple data objects:
@@ -151,27 +107,27 @@ Assume our JSON contains the following data (a structure object and a table)
 "carrid" :"LH",
 "connid" :"0400",
 "fldate" :"20100821",
-...
+..
 "seatsocc_f" :10},
 {"mandt" :"001",
 "carrid" :"LH",
 "connid" :"0400",
 "fldate" :"20100918",
-...
+..
 "seatsocc_f" :10}
 ]
 }
-``` 
+```
 
 Create the JSON document class as always
 
-``` 
+```
 json_doc = zcl_json_document=>create_with_json( json ).
 ``` 
 
 Now get the ABAP data object
 
-``` 
+```
 TYPES: BEGIN OF ts_data,
      	scarr TYPE scarr,
      	sflight TYPE flighttab,
@@ -180,7 +136,7 @@ TYPES: BEGIN OF ts_data,
 DATA: ls_data TYPE ts_data.
 
 json_doc->get_data( IMPORTING data = ls_data ).
-``` 
+```
 
 ## New in version 0.2.6
 
@@ -261,6 +217,49 @@ The result is now:
     	"url" : "http://www.aircanada.ca"
 	}
 ]
+```
+## Working with nested arrays/tables (new in version 0.2.10)
+ 
+Please note: the JSON document class is only able to keep one array and one JSON data string in memory. If you have to parse a nested array, you need one JSON class instance per nested array.
+ 
+``` 
+lv_json = '[[123,"abc"],[456,"def","another one"]]'.
+lo_json_doc = zcl_json_document=>create_with_json( json = lv_json ).
+ 
+WHILE lo_json_doc->get_next( ) IS NOT INITIAL.
+   	lo_json_doc2 = zcl_json_document=>create_with_json( json = lo_json_doc->get_json( ) ).
+ 
+   	WHILE lo_json_doc2->get_next( ) IS NOT INITIAL.
+     	lv_json = lo_json_doc2->get_json( ).
+     	WRITE:/ lv_json.
+   	ENDWHILE.
+ 
+ENDWHILE.
+```
+
+## New in release 0.2.13
+if you are expecting a large JSON string, please use the following code to prevent unneccessary memory consumption ("call by ref" instead of "call by value")
+ 
+``` 
+	json_doc->get_json_large(
+  	IMPORTING
+    	json = json
+	).
+```
+ 
+Creating a JSON document with JSON data and read content (array in this case)
+
+``` 
+json_doc = zcl_json_document=>create_with_json( json ).
+
+WHILE json_doc->get_next( ) IS NOT INITIAL.
+
+   carrid = json_doc->get_value( 'carrid' ).
+   carrname = json_doc->get_value( 'carrname' ).
+
+   WRITE:/ carrid, carrname.
+
+ENDWHILE.
 ```
  
 ## Working with conversion exits (new in Release 0.2.14)
