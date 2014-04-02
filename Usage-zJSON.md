@@ -366,7 +366,6 @@ DATA: BEGIN OF ls_test,
 ls_test-xxx = abap_true.
 
 DATA(json_doc) = zcl_json_document=>create_with_data( ls_test ).
-
 cl_demo_output=>display( json_doc->get_json( ) ).
 ```
 -> {"yyy" :false,"xxx" :true}
@@ -379,3 +378,37 @@ DATA(json_doc) = zcl_json_document=>create_with_data(
                  ).
 ```
 -> {"yyy" :"","xxx" :"X"}
+
+## Handling of boolean values (new in Release 0.2.25)
+We now can pass JSON boolean values to the JSON document class:
+```
+DATA: BEGIN OF ls_test,
+        yyy TYPE boolean,
+        xxx TYPE boolean,
+      END OF ls_test.
+
+DATA(json_doc) = zcl_json_document=>create_with_json( '{"yyy" : false, "xxx" : true}' ).
+json_doc->get_data( IMPORTING data = ls_test ).
+cl_demo_output=>display( ls_test ).
+```
+-> test-f1 = "" test-f2 = "X"
+
+## Handling of data reference objects (new in Release 0.2.25)
+```
+TYPES: BEGIN OF ts_test,
+         f1 TYPE boolean,
+         f2 TYPE string,
+       END OF ts_test.
+
+DATA test TYPE ts_test.
+DATA test_ref TYPE REF TO data.
+
+test-f1 = abap_true.
+test-f2 = 'And another Test'.
+
+GET REFERENCE OF test INTO test_ref.
+DATA(json_doc) = zcl_json_document=>create_with_data( test_ref ).
+cl_demo_output=>display( json_doc->get_json( ) ).
+```
+-> {"f1" :true,"f2" :"And another Test"}
+
