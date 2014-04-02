@@ -1,3 +1,7 @@
+**0.2.25 (2014-04-02)**
+* GIT enhancement #2: handling of boolean values (input)
+* GIT enhancement #4: handling of data reference objects
+
 **0.2.24 (2014-01-05)**
 * GIT enhancement #1: handling of boolean values (output)
 
