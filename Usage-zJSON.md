@@ -412,3 +412,20 @@ cl_demo_output=>display( json_doc->get_json( ) ).
 ```
 -> {"f1" :true,"f2" :"And another Test"}
 
+## Handling of NUMC fields (new in Release 0.2.26)
+NUMC fields are treated like strings (surrounded by quotes) -> **attention: this is an incompatible change!**
+
+If (like in previous versions) no quotes are required, the parameter "numc_as_numeric" must be set to TRUE:
+```
+DATA tnumc TYPE n LENGTH 4 VALUE '10'.
+json_doc = zcl_json_document=>create_with_data( tnumc ).
+```
+-> "0010"
+
+```
+json_doc = zcl_json_document=>create_with_data(
+           data             = tnumc
+           numc_as_numeric  = abap_true
+       ).
+```
+-> 10
