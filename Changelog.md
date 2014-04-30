@@ -1,3 +1,9 @@
+**0.2.26 (2014-04-30)**
+* GIT enhancement #5: Controll the removal of line breaks in method set_json
+* GIT bug #6: Missing unit tests for "boolean"
+* GIT bug #7: NUMC fields are surrounded with quotes again (incompatible change!)
+* GIT enhancement #8: transform_simple with attribute names in lower case 
+
 **0.2.25 (2014-04-02)**
 * GIT enhancement #2: handling of boolean values (input)
 * GIT enhancement #4: handling of data reference objects
