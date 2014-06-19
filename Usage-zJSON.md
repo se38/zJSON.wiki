@@ -144,7 +144,8 @@ Formated output of a JSON string (for test purposes)
 
 ``` 
 json_doc = zcl_json_document=>create_with_data( scarr_t ).
-json_doc->dumps( IMPORTING result = result ).LOOP AT result
+json_doc->dumps( IMPORTING result = result ).
+LOOP AT result
   ASSIGNING <line>.
   WRITE:/ <line>.
 ENDLOOP.
