@@ -430,3 +430,61 @@ json_doc = zcl_json_document=>create_with_data(
        ).
 ```
 -> 10
+
+## Handling of data references (new in Release 0.2.27)
+```
+TYPES: BEGIN OF local_test,
+         field1 TYPE string,
+         field2 TYPE string,
+       END OF local_test.
+
+DATA input  TYPE REF TO data.
+DATA output TYPE REF TO data.
+
+FIELD-SYMBOLS <inp> TYPE local_test.
+
+CREATE DATA input TYPE local_test.
+ASSIGN input->* TO <inp>.
+<inp>-field1 = 'Dref string 1'.
+<inp>-field2 = 'Dref string 2'.
+
+DATA(json_doc) = zcl_json_document=>create_with_data( input ).
+
+DATA(json) = json_doc->get_json( ).
+
+json_doc->set_json( json ).
+
+"*--- Test 1: without creating data field -> returns a string ---*
+FIELD-SYMBOLS <ref1> TYPE string.
+
+json_doc->get_data(
+  IMPORTING
+    data = output
+).
+
+ASSIGN output->* TO <ref1>.
+
+cl_demo_output=>display( <ref1> ).
+```
+-> {"field1" :"Dref string 1","field2" :"Dref string 2"}
+
+```
+"*--- Test 2: with creating data field -> returns the structured values ---*
+FIELD-SYMBOLS <ref2> TYPE local_test.
+
+CLEAR output.
+CREATE DATA output TYPE local_test.
+
+json_doc->get_data(
+  IMPORTING
+    data = output
+).
+
+ASSIGN output->* TO <ref2>.
+
+cl_demo_output=>display( <ref2> ).
+```
+-> FIELD1 = Dref string 1
+-> FIELD2 = Dref string 2
+
+
