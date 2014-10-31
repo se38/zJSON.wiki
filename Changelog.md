@@ -1,3 +1,6 @@
+**0.2.27 (2014-10-31)**
+* GIT enhancement #9: Handle Data References
+
 **0.2.26 (2014-04-30)**
 * GIT enhancement #5: Controll the removal of line breaks in method set_json
 * GIT bug #6: Missing unit tests for "boolean"
