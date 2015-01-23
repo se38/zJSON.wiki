@@ -1,3 +1,10 @@
+**2.28 (2015-01-23)**
+* GIT enhancement #10: New function: Clear data
+* GIT enhancement #12: Export + Import name/value pairs
+* GIT enhancement #13: Float as type P
+* GIT enhancement #14: Set new version number
+* GIT bug #15: Component name "DATA" breaks CREATE_WITH_DATA
+
 **0.2.27 (2014-10-31)**
 * GIT enhancement #9: Handle Data References
 
