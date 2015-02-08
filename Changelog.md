@@ -1,3 +1,6 @@
+**2.29 (2015-02-08)**
+* GIT enhancement #16: wdr_simple_name_value_list not present on 7.00 systems
+
 **2.28 (2015-01-23)**
 * GIT enhancement #10: New function: Clear data
 * GIT enhancement #12: Export + Import name/value pairs
