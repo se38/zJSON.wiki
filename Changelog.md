@@ -1,3 +1,6 @@
+**2.30 (2015-05-05)**
+* GIT bug #17: APPEND_DATA: malformed JSON
+
 **2.29 (2015-02-08)**
 * GIT enhancement #16: wdr_simple_name_value_list not present on 7.00 systems
 
