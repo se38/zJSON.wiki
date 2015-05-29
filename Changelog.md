@@ -1,3 +1,6 @@
+**2.31 (2015-05-29)**
+* GIT bug #18: Unescape Slash ("\/" -> "/")
+
 **2.30 (2015-05-05)**
 * GIT bug #17: APPEND_DATA: malformed JSON
 
