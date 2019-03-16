@@ -1,3 +1,6 @@
+**2.32 (2019-03-16)**
+* New option: replace underscores in fieldnames with hyphen
+
 **2.31 (2015-05-29)**
 * GIT bug #18: Unescape Slash ("\/" -> "/")
 
