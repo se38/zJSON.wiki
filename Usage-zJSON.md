@@ -487,4 +487,17 @@ cl_demo_output=>display( <ref2> ).
 -> FIELD1 = Dref string 1
 -> FIELD2 = Dref string 2
 
+## New option: replace underscores in fieldnames with hyphen (new in Release 2.32)
+```
+DATA: BEGIN OF local_test,
+        field_number1 TYPE string,
+        field_number2 TYPE string,
+      END OF local_test.
 
+DATA(json) = zcl_json_document=>create_with_data(
+                 data               = local_test
+                 replace_underscore = abap_true
+             )->get_json( ).
+```
+Result:
+{"field-number1" :"","field-number2" :""}
