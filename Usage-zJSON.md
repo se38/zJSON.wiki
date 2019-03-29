@@ -499,5 +499,33 @@ DATA(json) = zcl_json_document=>create_with_data(
                  replace_underscore = abap_true
              )->get_json( ).
 ```
-Result:
-{"field-number1" :"","field-number2" :""}
+Result
+```
+{
+  "field-number1" :"",
+  "field-number2" :""
+}
+```
+
+## New option: replace double underscores in fieldnames with CamelCase (new in Release 2.33)
+```
+    DATA: BEGIN OF test,
+            field_one      TYPE string,
+            field__two     TYPE string,
+            __field__three TYPE string,
+          END OF test.
+
+    DATA(json) = zcl_json_document=>create_with_data(
+        data                      = test
+        replace_underscore        = abap_true
+        replace_double_underscore = abap_true
+    )->get_json( ).
+```
+Result
+```
+{
+ "field-one":"",
+ "fieldTwo":"",
+ "FieldThree":""
+}
+```
