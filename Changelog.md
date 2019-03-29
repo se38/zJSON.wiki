@@ -1,3 +1,6 @@
+**2.33 (2019-03-29)**
+* New option: replace double underscores in fieldnames with CamelCase
+
 **2.32 (2019-03-16)**
 * New option: replace underscores in fieldnames with hyphen
 
