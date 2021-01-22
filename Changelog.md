@@ -1,3 +1,6 @@
+**2.34 (2021-01-22)**
+* New option: mapping names between ABAP and JSON
+
 **2.33 (2019-03-29)**
 * New option: replace double underscores in fieldnames with CamelCase
 
