@@ -529,3 +529,82 @@ Result
  "FieldThree":""
 }
 ```
+
+## Mapping fieldnames between ABAP and JSON (new in Release 2.34)
+ABAP field names are case insensitive
+
+Examples:
+ABAP -> JSON
+```
+    DATA: BEGIN OF local_test,
+            field_number1 TYPE string VALUE '111',
+            field_number2 TYPE string VALUE '222',
+            field_number3 TYPE string VALUE '333',
+          END OF local_test.
+
+    DATA(json) = zcl_json_document=>create_with_data(
+                     data = local_test
+                     name_mappings = VALUE #(
+                       (
+                         abap_name = 'field_number2'
+                         json_name = 'ThisIsATheJSONFieldName'
+                       )
+                       (
+                         abap_name = 'field_number3'
+                         json_name = 'FieldNameThree'
+                       )
+                     )
+                 )->get_json( ).
+```
+Result:
+```
+{
+ "field_number1":"111",
+ "ThisIsATheJSONFieldName":"222",
+ "FieldNameThree":"333"
+}
+```
+
+JSON -> ABAP
+```
+    DATA: BEGIN OF local_test,
+            field_number1 TYPE string VALUE '111',
+            field_number2 TYPE string VALUE '222',
+            field_number3 TYPE string VALUE '333',
+          END OF local_test.
+
+    DATA json type string.
+
+    json = '{' &&
+           ' "field_number1":"111",' &&
+           ' "ThisIsATheJSONFieldName":"222",' &&
+           ' "FieldNameThree":"333"' &&
+           '}'.
+
+    DATA(json_doc) = zcl_json_document=>create_with_json(
+                       json = json
+                       name_mappings = VALUE #(
+                         (
+                           abap_name = 'FIELD_NUMBER2'
+                           json_name = 'ThisIsATheJSONFieldName'
+                         )
+                         (
+                           abap_name = 'field_number3'
+                           json_name = 'FieldNameThree'
+                         )
+                       )
+                     ).
+
+    TRY.
+        json_doc->get_data( IMPORTING data = local_test ).
+        cl_demo_output=>display( local_test ).
+      CATCH zcx_json_document.
+    ENDTRY.
+```
+Result:
+```
+FIELD_NUMBER1  FIELD_NUMBER2  FIELD_NUMBER3  
+111            222            333            
+```
+
+
