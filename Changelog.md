@@ -1,3 +1,6 @@
+**2.35 (2021-04-21)**
+* Fixed issue #31 (colons in field values)
+
 **2.34 (2021-01-22)**
 * New option: mapping names between ABAP and JSON
 
